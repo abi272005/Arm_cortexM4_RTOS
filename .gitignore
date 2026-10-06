@@ -1,0 +1,13 @@
+# Build Artifacts
+*.o
+*.elf
+*.bin
+*.map
+build/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
