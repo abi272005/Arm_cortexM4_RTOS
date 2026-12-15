@@ -1,0 +1,186 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/mcxa153/app/main.o
+ .group         0x0000000000000000        0xc build/mcxa153/app/main.o
+ .text          0x0000000000000000        0x0 build/mcxa153/app/main.o
+ .data          0x0000000000000000        0x0 build/mcxa153/app/main.o
+ .bss           0x0000000000000000        0x0 build/mcxa153/app/main.o
+ .comment       0x0000000000000000       0x34 build/mcxa153/app/main.o
+ .group         0x0000000000000000        0xc build/mcxa153/port/cortex_m/startup.o
+ .group         0x0000000000000000        0xc build/mcxa153/port/cortex_m/startup.o
+ .text          0x0000000000000000        0x0 build/mcxa153/port/cortex_m/startup.o
+ .data          0x0000000000000000        0x0 build/mcxa153/port/cortex_m/startup.o
+ .bss           0x0000000000000000        0x0 build/mcxa153/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000000      0xa6c build/mcxa153/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000000      0x34e build/mcxa153/port/cortex_m/startup.o
+ .comment       0x0000000000000000       0x34 build/mcxa153/port/cortex_m/startup.o
+ .group         0x0000000000000000        0xc build/mcxa153/bsp/mcxa153/board.o
+ .group         0x0000000000000000        0xc build/mcxa153/bsp/mcxa153/board.o
+ .text          0x0000000000000000        0x0 build/mcxa153/bsp/mcxa153/board.o
+ .data          0x0000000000000000        0x0 build/mcxa153/bsp/mcxa153/board.o
+ .bss           0x0000000000000000        0x0 build/mcxa153/bsp/mcxa153/board.o
+ .debug_macro   0x0000000000000000      0xa6c build/mcxa153/bsp/mcxa153/board.o
+ .debug_macro   0x0000000000000000      0x34e build/mcxa153/bsp/mcxa153/board.o
+ .comment       0x0000000000000000       0x34 build/mcxa153/bsp/mcxa153/board.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000020000 xr
+RAM              0x0000000020000000 0x0000000000006000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/mcxa153/app/main.o
+LOAD build/mcxa153/port/cortex_m/startup.o
+LOAD build/mcxa153/bsp/mcxa153/board.o
+                0x0000000020006000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x0000000000000000       0x40
+                0x0000000000000000                . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x40 build/mcxa153/port/cortex_m/startup.o
+                0x0000000000000000                g_core_vectors
+ *(.isr_vector_irq)
+                0x0000000000000040                . = ALIGN (0x4)
+
+.text           0x0000000000000040       0xb4
+                0x0000000000000040                . = ALIGN (0x4)
+ *(.text*)
+ .text.startup.main
+                0x0000000000000040       0x14 build/mcxa153/app/main.o
+                0x0000000000000040                main
+ .text.Default_Handler
+                0x0000000000000054        0x2 build/mcxa153/port/cortex_m/startup.o
+                0x0000000000000054                DebugMon_Handler
+                0x0000000000000054                HardFault_Handler
+                0x0000000000000054                SysTick_Handler
+                0x0000000000000054                PendSV_Handler
+                0x0000000000000054                NMI_Handler
+                0x0000000000000054                UsageFault_Handler
+                0x0000000000000054                Default_Handler
+                0x0000000000000054                MemManage_Handler
+                0x0000000000000054                SVC_Handler
+                0x0000000000000054                BusFault_Handler
+ *fill*         0x0000000000000056        0x2 
+ .text.Reset_Handler
+                0x0000000000000058       0x40 build/mcxa153/port/cortex_m/startup.o
+                0x0000000000000058                Reset_Handler
+ .text.board_init
+                0x0000000000000098       0x2c build/mcxa153/bsp/mcxa153/board.o
+                0x0000000000000098                board_init
+ .text.board_led_toggle
+                0x00000000000000c4       0x10 build/mcxa153/bsp/mcxa153/board.o
+                0x00000000000000c4                board_led_toggle
+ .text.board_delay_ms
+                0x00000000000000d4       0x1e build/mcxa153/bsp/mcxa153/board.o
+                0x00000000000000d4                board_delay_ms
+ *(.rodata*)
+                0x00000000000000f4                . = ALIGN (0x4)
+ *fill*         0x00000000000000f2        0x2 
+                0x00000000000000f4                _sidata = LOADADDR (.data)
+
+.glue_7         0x00000000000000f4        0x0
+ .glue_7        0x00000000000000f4        0x0 linker stubs
+
+.glue_7t        0x00000000000000f4        0x0
+ .glue_7t       0x00000000000000f4        0x0 linker stubs
+
+.vfp11_veneer   0x00000000000000f4        0x0
+ .vfp11_veneer  0x00000000000000f4        0x0 linker stubs
+
+.v4_bx          0x00000000000000f4        0x0
+ .v4_bx         0x00000000000000f4        0x0 linker stubs
+
+.iplt           0x00000000000000f4        0x0
+ .iplt          0x00000000000000f4        0x0 build/mcxa153/app/main.o
+
+.rel.dyn        0x00000000000000f4        0x0
+ .rel.iplt      0x00000000000000f4        0x0 build/mcxa153/app/main.o
+
+.data           0x0000000020000000        0x0 load address 0x00000000000000f4
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sdata = .
+ *(.data*)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _edata = .
+
+.igot.plt       0x0000000020000000        0x0 load address 0x00000000000000f4
+ .igot.plt      0x0000000020000000        0x0 build/mcxa153/app/main.o
+
+.bss            0x0000000020000000        0x0 load address 0x00000000000000f4
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _ebss = .
+
+/DISCARD/
+ *(.ARM.exidx*)
+ *(.comment)
+OUTPUT(build/mcxa153/rtos.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x0000000000000000       0x34
+ .ARM.attributes
+                0x0000000000000000       0x34 build/mcxa153/app/main.o
+ .ARM.attributes
+                0x0000000000000034       0x34 build/mcxa153/port/cortex_m/startup.o
+ .ARM.attributes
+                0x0000000000000068       0x34 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_info     0x0000000000000000      0x32f
+ .debug_info    0x0000000000000000       0xd2 build/mcxa153/app/main.o
+ .debug_info    0x00000000000000d2      0x17b build/mcxa153/port/cortex_m/startup.o
+ .debug_info    0x000000000000024d       0xe2 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_abbrev   0x0000000000000000      0x218
+ .debug_abbrev  0x0000000000000000       0x80 build/mcxa153/app/main.o
+ .debug_abbrev  0x0000000000000080       0xf3 build/mcxa153/port/cortex_m/startup.o
+ .debug_abbrev  0x0000000000000173       0xa5 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_aranges  0x0000000000000000       0x78
+ .debug_aranges
+                0x0000000000000000       0x20 build/mcxa153/app/main.o
+ .debug_aranges
+                0x0000000000000020       0x28 build/mcxa153/port/cortex_m/startup.o
+ .debug_aranges
+                0x0000000000000048       0x30 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_ranges   0x0000000000000000       0x68
+ .debug_ranges  0x0000000000000000       0x10 build/mcxa153/app/main.o
+ .debug_ranges  0x0000000000000010       0x18 build/mcxa153/port/cortex_m/startup.o
+ .debug_ranges  0x0000000000000028       0x40 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_macro    0x0000000000000000      0xe82
+ .debug_macro   0x0000000000000000       0x24 build/mcxa153/app/main.o
+ .debug_macro   0x0000000000000024      0xa6c build/mcxa153/app/main.o
+ .debug_macro   0x0000000000000a90      0x34e build/mcxa153/app/main.o
+ .debug_macro   0x0000000000000dde       0x20 build/mcxa153/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000dfe       0x84 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_line     0x0000000000000000      0x2c8
+ .debug_line    0x0000000000000000       0xa6 build/mcxa153/app/main.o
+ .debug_line    0x00000000000000a6       0xfa build/mcxa153/port/cortex_m/startup.o
+ .debug_line    0x00000000000001a0      0x128 build/mcxa153/bsp/mcxa153/board.o
+
+.debug_str      0x0000000000000000     0x38c0
+ .debug_str     0x0000000000000000     0x3604 build/mcxa153/app/main.o
+                                       0x3767 (size before relaxing)
+ .debug_str     0x0000000000003604       0xc8 build/mcxa153/port/cortex_m/startup.o
+                                       0x37f0 (size before relaxing)
+ .debug_str     0x00000000000036cc      0x1f4 build/mcxa153/bsp/mcxa153/board.o
+                                       0x3954 (size before relaxing)
+
+.debug_frame    0x0000000000000000       0xac
+ .debug_frame   0x0000000000000000       0x28 build/mcxa153/app/main.o
+ .debug_frame   0x0000000000000028       0x38 build/mcxa153/port/cortex_m/startup.o
+ .debug_frame   0x0000000000000060       0x4c build/mcxa153/bsp/mcxa153/board.o
+
+.debug_loc      0x0000000000000000       0xca
+ .debug_loc     0x0000000000000000       0xa5 build/mcxa153/port/cortex_m/startup.o
+ .debug_loc     0x00000000000000a5       0x25 build/mcxa153/bsp/mcxa153/board.o

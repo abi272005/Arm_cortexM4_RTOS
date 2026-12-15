@@ -1,0 +1,186 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/stm32f446re/app/main.o
+ .group         0x0000000000000000        0xc build/stm32f446re/app/main.o
+ .text          0x0000000000000000        0x0 build/stm32f446re/app/main.o
+ .data          0x0000000000000000        0x0 build/stm32f446re/app/main.o
+ .bss           0x0000000000000000        0x0 build/stm32f446re/app/main.o
+ .comment       0x0000000000000000       0x34 build/stm32f446re/app/main.o
+ .group         0x0000000000000000        0xc build/stm32f446re/port/cortex_m/startup.o
+ .group         0x0000000000000000        0xc build/stm32f446re/port/cortex_m/startup.o
+ .text          0x0000000000000000        0x0 build/stm32f446re/port/cortex_m/startup.o
+ .data          0x0000000000000000        0x0 build/stm32f446re/port/cortex_m/startup.o
+ .bss           0x0000000000000000        0x0 build/stm32f446re/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000000      0xa66 build/stm32f446re/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000000      0x34e build/stm32f446re/port/cortex_m/startup.o
+ .comment       0x0000000000000000       0x34 build/stm32f446re/port/cortex_m/startup.o
+ .group         0x0000000000000000        0xc build/stm32f446re/bsp/stm32f446re/board.o
+ .group         0x0000000000000000        0xc build/stm32f446re/bsp/stm32f446re/board.o
+ .text          0x0000000000000000        0x0 build/stm32f446re/bsp/stm32f446re/board.o
+ .data          0x0000000000000000        0x0 build/stm32f446re/bsp/stm32f446re/board.o
+ .bss           0x0000000000000000        0x0 build/stm32f446re/bsp/stm32f446re/board.o
+ .debug_macro   0x0000000000000000      0xa66 build/stm32f446re/bsp/stm32f446re/board.o
+ .debug_macro   0x0000000000000000      0x34e build/stm32f446re/bsp/stm32f446re/board.o
+ .comment       0x0000000000000000       0x34 build/stm32f446re/bsp/stm32f446re/board.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000008000000 0x0000000000080000 xr
+RAM              0x0000000020000000 0x0000000000020000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/stm32f446re/app/main.o
+LOAD build/stm32f446re/port/cortex_m/startup.o
+LOAD build/stm32f446re/bsp/stm32f446re/board.o
+                0x0000000020020000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x0000000008000000       0x40
+                0x0000000008000000                . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x0000000008000000       0x40 build/stm32f446re/port/cortex_m/startup.o
+                0x0000000008000000                g_core_vectors
+ *(.isr_vector_irq)
+                0x0000000008000040                . = ALIGN (0x4)
+
+.text           0x0000000008000040       0xc0
+                0x0000000008000040                . = ALIGN (0x4)
+ *(.text*)
+ .text.startup.main
+                0x0000000008000040       0x14 build/stm32f446re/app/main.o
+                0x0000000008000040                main
+ .text.Default_Handler
+                0x0000000008000054        0x2 build/stm32f446re/port/cortex_m/startup.o
+                0x0000000008000054                DebugMon_Handler
+                0x0000000008000054                HardFault_Handler
+                0x0000000008000054                SysTick_Handler
+                0x0000000008000054                PendSV_Handler
+                0x0000000008000054                NMI_Handler
+                0x0000000008000054                UsageFault_Handler
+                0x0000000008000054                Default_Handler
+                0x0000000008000054                MemManage_Handler
+                0x0000000008000054                SVC_Handler
+                0x0000000008000054                BusFault_Handler
+ *fill*         0x0000000008000056        0x2 
+ .text.Reset_Handler
+                0x0000000008000058       0x40 build/stm32f446re/port/cortex_m/startup.o
+                0x0000000008000058                Reset_Handler
+ .text.board_init
+                0x0000000008000098       0x30 build/stm32f446re/bsp/stm32f446re/board.o
+                0x0000000008000098                board_init
+ .text.board_led_toggle
+                0x00000000080000c8       0x18 build/stm32f446re/bsp/stm32f446re/board.o
+                0x00000000080000c8                board_led_toggle
+ .text.board_delay_ms
+                0x00000000080000e0       0x1e build/stm32f446re/bsp/stm32f446re/board.o
+                0x00000000080000e0                board_delay_ms
+ *(.rodata*)
+                0x0000000008000100                . = ALIGN (0x4)
+ *fill*         0x00000000080000fe        0x2 
+                0x0000000008000100                _sidata = LOADADDR (.data)
+
+.glue_7         0x0000000008000100        0x0
+ .glue_7        0x0000000008000100        0x0 linker stubs
+
+.glue_7t        0x0000000008000100        0x0
+ .glue_7t       0x0000000008000100        0x0 linker stubs
+
+.vfp11_veneer   0x0000000008000100        0x0
+ .vfp11_veneer  0x0000000008000100        0x0 linker stubs
+
+.v4_bx          0x0000000008000100        0x0
+ .v4_bx         0x0000000008000100        0x0 linker stubs
+
+.iplt           0x0000000008000100        0x0
+ .iplt          0x0000000008000100        0x0 build/stm32f446re/app/main.o
+
+.rel.dyn        0x0000000008000100        0x0
+ .rel.iplt      0x0000000008000100        0x0 build/stm32f446re/app/main.o
+
+.data           0x0000000020000000        0x0 load address 0x0000000008000100
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sdata = .
+ *(.data*)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _edata = .
+
+.igot.plt       0x0000000020000000        0x0 load address 0x0000000008000100
+ .igot.plt      0x0000000020000000        0x0 build/stm32f446re/app/main.o
+
+.bss            0x0000000020000000        0x0 load address 0x0000000008000100
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _ebss = .
+
+/DISCARD/
+ *(.ARM.exidx*)
+ *(.comment)
+OUTPUT(build/stm32f446re/rtos.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x0000000000000000       0x2e
+ .ARM.attributes
+                0x0000000000000000       0x2e build/stm32f446re/app/main.o
+ .ARM.attributes
+                0x000000000000002e       0x2e build/stm32f446re/port/cortex_m/startup.o
+ .ARM.attributes
+                0x000000000000005c       0x2e build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_info     0x0000000000000000      0x32f
+ .debug_info    0x0000000000000000       0xd2 build/stm32f446re/app/main.o
+ .debug_info    0x00000000000000d2      0x17b build/stm32f446re/port/cortex_m/startup.o
+ .debug_info    0x000000000000024d       0xe2 build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_abbrev   0x0000000000000000      0x218
+ .debug_abbrev  0x0000000000000000       0x80 build/stm32f446re/app/main.o
+ .debug_abbrev  0x0000000000000080       0xf3 build/stm32f446re/port/cortex_m/startup.o
+ .debug_abbrev  0x0000000000000173       0xa5 build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_aranges  0x0000000000000000       0x78
+ .debug_aranges
+                0x0000000000000000       0x20 build/stm32f446re/app/main.o
+ .debug_aranges
+                0x0000000000000020       0x28 build/stm32f446re/port/cortex_m/startup.o
+ .debug_aranges
+                0x0000000000000048       0x30 build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_ranges   0x0000000000000000       0x68
+ .debug_ranges  0x0000000000000000       0x10 build/stm32f446re/app/main.o
+ .debug_ranges  0x0000000000000010       0x18 build/stm32f446re/port/cortex_m/startup.o
+ .debug_ranges  0x0000000000000028       0x40 build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_macro    0x0000000000000000      0xe58
+ .debug_macro   0x0000000000000000       0x24 build/stm32f446re/app/main.o
+ .debug_macro   0x0000000000000024      0xa66 build/stm32f446re/app/main.o
+ .debug_macro   0x0000000000000a8a      0x34e build/stm32f446re/app/main.o
+ .debug_macro   0x0000000000000dd8       0x20 build/stm32f446re/port/cortex_m/startup.o
+ .debug_macro   0x0000000000000df8       0x60 build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_line     0x0000000000000000      0x2cd
+ .debug_line    0x0000000000000000       0xa6 build/stm32f446re/app/main.o
+ .debug_line    0x00000000000000a6       0xfa build/stm32f446re/port/cortex_m/startup.o
+ .debug_line    0x00000000000001a0      0x12d build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_str      0x0000000000000000     0x37e1
+ .debug_str     0x0000000000000000     0x35e2 build/stm32f446re/app/main.o
+                                       0x3745 (size before relaxing)
+ .debug_str     0x00000000000035e2       0xc8 build/stm32f446re/port/cortex_m/startup.o
+                                       0x37ce (size before relaxing)
+ .debug_str     0x00000000000036aa      0x137 build/stm32f446re/bsp/stm32f446re/board.o
+                                       0x3875 (size before relaxing)
+
+.debug_frame    0x0000000000000000       0xac
+ .debug_frame   0x0000000000000000       0x28 build/stm32f446re/app/main.o
+ .debug_frame   0x0000000000000028       0x38 build/stm32f446re/port/cortex_m/startup.o
+ .debug_frame   0x0000000000000060       0x4c build/stm32f446re/bsp/stm32f446re/board.o
+
+.debug_loc      0x0000000000000000       0xca
+ .debug_loc     0x0000000000000000       0xa5 build/stm32f446re/port/cortex_m/startup.o
+ .debug_loc     0x00000000000000a5       0x25 build/stm32f446re/bsp/stm32f446re/board.o
